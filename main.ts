@@ -22,3 +22,10 @@ if (/[\r\n]/.test(SENTENCE)) {
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
 console.log(`Wrote ${chars.length} characters to /output/entry.txt`);
+
+// Reviser note: the review reads as one breath, so it should land with a
+// full stop — a trailing period also keeps the single-sentence shape tidy
+// for any downstream reader that splits on sentence boundaries.
+if (!SENTENCE.endsWith(".")) {
+  throw new Error("entry must end with a full stop");
+}
